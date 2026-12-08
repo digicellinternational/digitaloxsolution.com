@@ -1,0 +1,146 @@
+:root {
+  /* Brand constants — NEVER change between themes */
+  --dos-navy: #132D47;
+  --dos-emerald: #0D7A3A;
+  --dos-lime: #90D35E;
+  --dos-teal: #3D785D;
+
+  /* Typography */
+  --font-heading: 'Roboto Slab', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  /* Light theme tokens */
+  --dos-bg: #FFFFFF;
+  --dos-bg-secondary: #F8FAFC;
+  --dos-bg-alt: #F1F5F9;
+  --dos-card-bg: #FFFFFF;
+  --dos-navbar-bg: #FFFFFF;
+  --dos-text-primary: #132D47;
+  --dos-text-secondary: #526477;
+  --dos-text-muted: #64748B;
+  --dos-btn-primary: #0D7A3A;
+  --dos-btn-hover: #095E2D;
+  --dos-accent: #90D35E;
+  --dos-border: #E2E8F0;
+  --dos-footer-bg: #132D47;
+  --dos-footer-text: #F8FAFC;
+
+  /* Gradients (use sparingly) */
+  --dos-gradient-green: linear-gradient(110deg, #0D7A3A, #90D35E);
+  --dos-gradient-navy: linear-gradient(110deg, #0B1420, #132D47);
+}
+
+/* Base */
+html { font-size: 100%; } /* user font-size controls scale this */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--dos-bg);
+  color: var(--dos-text-primary);
+  transition: background-color .25s ease, color .25s ease;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6, .dos-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--dos-text-primary);
+  line-height: 1.2;
+}
+
+/* Accessibility: visible focus for all interactive elements */
+:focus-visible {
+  outline: 3px solid var(--dos-accent) !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 2000;
+  background: var(--dos-btn-primary); color: #fff;
+  padding: .75rem 1.25rem; font-weight: 600; border-radius: 0 0 .5rem 0;
+}
+.skip-link:focus { left: 0; }
+
+/* Navbar */
+.dos-navbar {
+  background: var(--dos-navbar-bg) !important;
+  border-bottom: 1px solid var(--dos-border);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+.dos-navbar .nav-link {
+  font-weight: 500;
+  color: var(--dos-text-primary) !important;
+  padding: .5rem .85rem !important;
+  border-radius: .375rem;
+}
+.dos-navbar .nav-link:hover,
+.dos-navbar .nav-link.active {
+  color: var(--dos-btn-primary) !important;
+  background: var(--dos-bg-alt);
+}
+.brand-text {
+  font-family: var(--font-heading); font-weight: 700;
+  color: var(--dos-navy); letter-spacing: -.02em;
+}
+
+/* Buttons */
+.dos-btn-primary {
+  background: var(--dos-btn-primary); color: #fff;
+  font-weight: 600; border: none; border-radius: .5rem;
+  padding: .65rem 1.4rem;
+  transition: background-color .2s ease, transform .1s ease;
+}
+.dos-btn-primary:hover,
+.dos-btn-primary:focus { background: var(--dos-btn-hover); color: #fff; }
+
+/* Theme toggle + font controls */
+.dos-theme-toggle, .dos-font-controls .btn {
+  min-width: 38px; min-height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-color: var(--dos-border); color: var(--dos-text-primary);
+  background: transparent;
+}
+.dos-theme-toggle:hover { background: var(--dos-bg-alt); }
+
+/* Cards */
+.dos-card {
+  background: var(--dos-card-bg);
+  border: 1px solid var(--dos-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(19,45,71,.06);
+  transition: background-color .25s ease, border-color .25s ease, transform .2s ease;
+}
+.dos-card:hover { transform: translateY(-2px); }
+
+/* Section helpers */
+.dos-section { padding: clamp(3rem, 6vw, 5.5rem) 0; }
+.dos-section-alt { background: var(--dos-bg-alt); }
+.dos-section-secondary { background: var(--dos-bg-secondary); }
+
+/* Trust badges */
+.dos-trust-badge {
+  background: color-mix(in srgb, var(--dos-emerald) 12%, transparent);
+  color: var(--dos-emerald);
+  border: 1px solid color-mix(in srgb, var(--dos-emerald) 30%, transparent);
+  font-weight: 500; padding: .4rem .8rem; border-radius: 50rem;
+}
+
+/* Footer */
+.dos-footer {
+  background: var(--dos-footer-bg);
+  color: var(--dos-footer-text);
+}
+.dos-footer-heading { color: var(--dos-footer-text); }
+.dos-footer-text { color: color-mix(in srgb, var(--dos-footer-text) 75%, transparent); }
+.dos-footer-links a {
+  color: color-mix(in srgb, var(--dos-footer-text) 80%, transparent);
+  text-decoration: none;
+}
+.dos-footer-links a:hover { color: var(--dos-lime); text-decoration: underline; }
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

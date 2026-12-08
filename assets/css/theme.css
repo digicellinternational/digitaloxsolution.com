@@ -1,0 +1,42 @@
+[data-theme="dark"] {
+  --dos-bg: #0B1420;
+  --dos-bg-secondary: #101D2B;
+  --dos-bg-alt: #142538;
+  --dos-card-bg: #162638;
+  --dos-navbar-bg: #0B1420;
+  --dos-text-primary: #F1F5F9;
+  --dos-text-secondary: #B8C5D3;
+  --dos-text-muted: #94A3B8;
+  --dos-btn-primary: #0D7A3A;
+  --dos-btn-hover: #159447;
+  --dos-accent: #90D35E;
+  --dos-border: #26384B;
+  --dos-footer-bg: #070E17;
+  --dos-footer-text: #F1F5F9;
+}
+
+[data-theme="dark"] .brand-text { color: var(--dos-text-primary); }
+[data-theme="dark"] .dos-card { box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+[data-theme="dark"] .dos-theme-toggle .theme-icon-sun { display: none; }
+[data-theme="dark"] .dos-theme-toggle .theme-icon-moon { display: inline; }
+[data-theme="light"] .dos-theme-toggle .theme-icon-sun { display: inline; }
+[data-theme="light"] .dos-theme-toggle .theme-icon-moon { display: none; }
+
+/* Bootstrap component adaptation */
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1) brightness(200%);
+}
+[data-theme="dark"] .table { --bs-table-color: var(--dos-text-primary); --bs-table-bg: var(--dos-card-bg); }
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--dos-card-bg); color: var(--dos-text-primary);
+  border-color: var(--dos-border);
+}
+[data-theme="dark"] .modal-content {
+  background: var(--dos-card-bg); color: var(--dos-text-primary);
+}
+[data-theme="dark"] .dropdown-menu {
+  background: var(--dos-card-bg); border-color: var(--dos-border);
+}
+[data-theme="dark"] .dropdown-item { color: var(--dos-text-primary); }
+[data-theme="dark"] .dropdown-item:hover { background: var(--dos-bg-alt); }
