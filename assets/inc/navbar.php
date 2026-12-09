@@ -6,7 +6,7 @@ $active_page = $active_page ?? 'home';
   <nav class="navbar navbar-expand-lg container" aria-label="Primary navigation">
     <a class="navbar-brand d-flex align-items-center gap-2" href="<?= SITE_URL ?>/index.php">
       <!-- Logo: preserve brand colors in BOTH themes -->
-      <img src="<?= asset('assets/images/logo.svg') ?>" alt="<?= e(SITE_NAME) ?> logo" height="48" class="dos-logo">
+      <img src="<?= asset('assets/images/logo.png') ?>" alt="<?= e(SITE_NAME) ?> logo" height="48" class="dos-logo">
       <span class="brand-text d-none d-sm-inline"><?= e(SITE_NAME) ?></span>
     </a>
 
