@@ -1,0 +1,57 @@
+/* =========================================================
+   Mobile Navigation Overlay (Prevents content dragging)
+   ========================================================= */
+@media (max-width: 991.98px) {
+  
+  /* Ensure the navbar acts as the positioning anchor */
+  .dos-navbar {
+    position: relative;
+  }
+
+  /* Style the expanded mobile menu */
+  .dos-navbar .navbar-collapse {
+    position: absolute;
+    top: 100%; /* Position exactly below the navbar */
+    left: 0;
+    width: 100%;
+    background-color: var(--dos-navbar-bg);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--dos-border);
+    border-radius: 0 0 1rem 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 1050; /* High z-index to float above content */
+    
+    /* Optional: Allow scrolling if the menu is too long for the screen */
+    max-height: calc(100vh - 80px); 
+    overflow-y: auto;
+  }
+
+  /* Dark mode shadow adjustment for better depth */
+  [data-theme="dark"] .dos-navbar .navbar-collapse {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Add some spacing to the links inside the dropdown */
+  .dos-navbar .navbar-nav .nav-link {
+    padding: 0.75rem 1rem !important;
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* =========================================================
+   Mobile Navbar Spacing (Prevents logo from touching edges)
+   ========================================================= */
+@media (max-width: 991.98px) {
+  
+  /* Add padding to the navbar container on mobile */
+  .dos-navbar .navbar {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  /* Ensure the logo doesn't overflow or touch the edges */
+  .dos-navbar .navbar-brand {
+    margin-left: 0;
+    padding-left: 0;
+  }
+}

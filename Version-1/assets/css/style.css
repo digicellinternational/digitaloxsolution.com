@@ -1,0 +1,373 @@
+:root {
+  /* Brand constants — NEVER change between themes */
+  --dos-navy: #132D47;
+  --dos-emerald: #0D7A3A;
+  --dos-lime: #90D35E;
+  --dos-teal: #3D785D;
+
+  /* Typography */
+  --font-heading: 'Roboto Slab', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  /* Light theme tokens */
+  --dos-bg: #FFFFFF;
+  --dos-bg-secondary: #F8FAFC;
+  --dos-bg-alt: #F1F5F9;
+  --dos-card-bg: #FFFFFF;
+  --dos-navbar-bg: #FFFFFF;
+  --dos-text-primary: #132D47;
+  --dos-text-secondary: #526477;
+  --dos-text-muted: #64748B;
+  --dos-btn-primary: #0D7A3A;
+  --dos-btn-hover: #095E2D;
+  --dos-accent: #90D35E;
+  --dos-border: #E2E8F0;
+  --dos-footer-bg: #132D47;
+  --dos-footer-text: #F8FAFC;
+
+  /* Gradients (use sparingly) */
+  --dos-gradient-green: linear-gradient(110deg, #0D7A3A, #90D35E);
+  --dos-gradient-navy: linear-gradient(110deg, #0B1420, #132D47);
+}
+
+/* Base */
+html { font-size: 100%; } /* user font-size controls scale this */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--dos-bg);
+  color: var(--dos-text-primary);
+  transition: background-color .25s ease, color .25s ease;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6, .dos-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--dos-text-primary);
+  line-height: 1.2;
+}
+
+/* Accessibility: visible focus for all interactive elements */
+:focus-visible {
+  outline: 3px solid var(--dos-accent) !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 2000;
+  background: var(--dos-btn-primary); color: #fff;
+  padding: .75rem 1.25rem; font-weight: 600; border-radius: 0 0 .5rem 0;
+}
+.skip-link:focus { left: 0; }
+
+/* Navbar */
+.dos-navbar {
+  background: var(--dos-navbar-bg) !important;
+  border-bottom: 1px solid var(--dos-border);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+.dos-navbar .nav-link {
+  font-weight: 500;
+  color: var(--dos-text-primary) !important;
+  padding: .5rem .85rem !important;
+  border-radius: .375rem;
+}
+.dos-navbar .nav-link:hover,
+.dos-navbar .nav-link.active {
+  color: var(--dos-btn-primary) !important;
+  background: var(--dos-bg-alt);
+}
+.brand-text {
+  font-family: var(--font-heading); font-weight: 700;
+  color: var(--dos-navy); letter-spacing: -.02em;
+}
+
+/* Buttons */
+.dos-btn-primary {
+  background: var(--dos-btn-primary); color: #fff;
+  font-weight: 600; border: none; border-radius: .5rem;
+  padding: .65rem 1.4rem;
+  transition: background-color .2s ease, transform .1s ease;
+}
+.dos-btn-primary:hover,
+.dos-btn-primary:focus { background: var(--dos-btn-hover); color: #fff; }
+
+/* Theme toggle + font controls */
+.dos-theme-toggle, .dos-font-controls .btn {
+  min-width: 38px; min-height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-color: var(--dos-border); color: var(--dos-text-primary);
+  background: transparent;
+}
+.dos-theme-toggle:hover { background: var(--dos-bg-alt); }
+
+/* Cards */
+.dos-card {
+  background: var(--dos-card-bg);
+  border: 1px solid var(--dos-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(19,45,71,.06);
+  transition: background-color .25s ease, border-color .25s ease, transform .2s ease;
+}
+.dos-card:hover { transform: translateY(-2px); }
+
+/* Section helpers */
+.dos-section { padding: clamp(3rem, 6vw, 5.5rem) 0; }
+.dos-section-alt { background: var(--dos-bg-alt); }
+.dos-section-secondary { background: var(--dos-bg-secondary); }
+
+/* Trust badges */
+.dos-trust-badge {
+  background: color-mix(in srgb, var(--dos-emerald) 12%, transparent);
+  color: var(--dos-emerald);
+  border: 1px solid color-mix(in srgb, var(--dos-emerald) 30%, transparent);
+  font-weight: 500; padding: .4rem .8rem; border-radius: 50rem;
+}
+
+/* Footer */
+.dos-footer {
+  background: var(--dos-footer-bg);
+  color: var(--dos-footer-text);
+}
+.dos-footer-heading { color: var(--dos-footer-text); }
+.dos-footer-text { color: color-mix(in srgb, var(--dos-footer-text) 75%, transparent); }
+.dos-footer-links a {
+  color: color-mix(in srgb, var(--dos-footer-text) 80%, transparent);
+  text-decoration: none;
+}
+.dos-footer-links a:hover { color: var(--dos-lime); text-decoration: underline; }
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* =========================================================
+   Dream Stars Background Effect
+   ========================================================= */
+#dream-stars-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Keeps it behind all website content */
+  pointer-events: none; /* Allows users to click through it */
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* Only show the canvas in Dark Mode */
+[data-theme="dark"] #dream-stars-canvas {
+  opacity: 1;
+}
+
+
+[data-theme="dark"] .dos-section,
+[data-theme="dark"] .dos-section-secondary {
+  background-color: rgba(10, 20, 32, 0.35) !important; /* Slight transparency to see stars */
+}
+
+/* =========================================================
+   Breadcrumb & Back Button Styling
+   ========================================================= */
+.dos-breadcrumb .breadcrumb-item {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.dos-breadcrumb .breadcrumb-item a {
+  color: var(--dos-btn-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.dos-breadcrumb .breadcrumb-item a:hover {
+  color: var(--dos-btn-hover);
+  text-decoration: underline;
+}
+
+.dos-breadcrumb .breadcrumb-item.active {
+  color: var(--dos-text-secondary);
+}
+
+/* Custom divider color for breadcrumb */
+.dos-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--dos-text-muted);
+  content: "/"; 
+}
+
+/* Back Button Styling */
+.dos-btn-outline {
+  border: 1px solid var(--dos-border);
+  color: var(--dos-text-primary);
+  background: var(--dos-card-bg);
+  border-radius: 0.5rem;
+  padding: 0.4rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.dos-btn-outline:hover,
+.dos-btn-outline:focus {
+  background: var(--dos-bg-alt);
+  color: var(--dos-btn-primary);
+  border-color: var(--dos-btn-primary);
+}
+
+/* Premium hover effect for service cards */
+.service-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-color: var(--dos-emerald) !important;
+}
+
+[data-theme="dark"] .service-card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-color: var(--dos-lime) !important;
+}
+
+
+/* =========================================================
+   Process Timeline Section
+   ========================================================= */
+
+.process-icon-wrapper {
+  position: relative;
+  width: 80px;
+}
+
+/* The floating step number badge */
+.process-number {
+  top: 0;
+  right: -5px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  border: 3px solid var(--dos-card-bg); /* Creates a cutout effect */
+  transition: transform 0.3s ease;
+}
+
+[data-theme="dark"] .process-number {
+  background-color: var(--dos-accent) !important; /* Lime green in dark mode for pop */
+  color: var(--dos-navy) !important;
+  border-color: var(--dos-card-bg);
+}
+
+/* Hover effect for the cards */
+.process-step {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.process-step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+.process-step:hover .process-number {
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .process-step:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5) !important;
+}
+
+/* The horizontal connecting line (Desktop only) */
+@media (min-width: 992px) {
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    top: 40px; /* Aligns with the middle of the icons */
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: var(--dos-border);
+    z-index: 0;
+  }
+  
+  [data-theme="dark"] .process-timeline::before {
+    background: linear-gradient(90deg, transparent, var(--dos-border), var(--dos-border), transparent);
+  }
+}
+
+/* Mobile connecting line (Vertical) */
+@media (max-width: 767.98px) {
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    bottom: 40px;
+    left: 50%;
+    width: 2px;
+    background: var(--dos-border);
+    transform: translateX(-50%);
+    z-index: 0;
+  }
+}
+
+/* =========================================================
+   Legal Pages (Terms & Privacy)
+   ========================================================= */
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset for sticky header when jumping to anchors */
+.scroll-margin-top {
+  scroll-margin-top: 100px; 
+}
+
+/* Sidebar Navigation */
+.dos-legal-nav .nav-link {
+  color: var(--dos-text-secondary);
+  font-size: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.dos-legal-nav .nav-link:hover,
+.dos-legal-nav .nav-link.active {
+  background-color: rgba(13, 122, 58, 0.1); /* Light emerald background */
+  color: var(--dos-emerald);
+  font-weight: 500;
+}
+
+[data-theme="dark"] .dos-legal-nav .nav-link:hover,
+[data-theme="dark"] .dos-legal-nav .nav-link.active {
+  background-color: rgba(144, 211, 94, 0.1); /* Light lime background */
+  color: var(--dos-lime);
+}
+
+/* Legal Content Typography */
+.dos-legal-content p {
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+.dos-legal-content a {
+  color: var(--dos-emerald);
+  text-decoration: none;
+}
+
+.dos-legal-content a:hover {
+  text-decoration: underline;
+}
+
+[data-theme="dark"] .dos-legal-content a {
+  color: var(--dos-lime);
+}
