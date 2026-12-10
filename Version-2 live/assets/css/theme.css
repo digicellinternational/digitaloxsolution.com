@@ -1,0 +1,74 @@
+[data-theme="dark"] {
+  --dos-bg: #0B1420;
+  --dos-bg-secondary: #101D2B;
+  --dos-bg-alt: #142538;
+  --dos-card-bg: #162638;
+  --dos-navbar-bg: #0B1420;
+  --dos-text-primary: #F1F5F9;
+  --dos-text-secondary: #B8C5D3;
+  --dos-text-muted: #94A3B8;
+  --dos-btn-primary: #0D7A3A;
+  --dos-btn-hover: #159447;
+  --dos-accent: #90D35E;
+  --dos-border: #26384B;
+  --dos-footer-bg: #070E17;
+  --dos-footer-text: #F1F5F9;
+}
+
+[data-theme="dark"] .brand-text { color: var(--dos-text-primary); }
+[data-theme="dark"] .dos-card { box-shadow: 0 4px 20px rgba(0,0,0,.35); }
+[data-theme="dark"] .dos-theme-toggle .theme-icon-sun { display: visible; }
+[data-theme="dark"] .dos-theme-toggle .theme-icon-moon { display: inline; }
+[data-theme="light"] .dos-theme-toggle .theme-icon-sun { display: inline; }
+[data-theme="light"] .dos-theme-toggle .theme-icon-moon { display: none; }
+
+/* Bootstrap component adaptation */
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1) brightness(200%);
+}
+[data-theme="dark"] .table { --bs-table-color: var(--dos-text-primary); --bs-table-bg: var(--dos-card-bg); }
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--dos-card-bg); color: var(--dos-text-primary);
+  border-color: var(--dos-border);
+}
+[data-theme="dark"] .modal-content {
+  background: var(--dos-card-bg); color: var(--dos-text-primary);
+}
+[data-theme="dark"] .dropdown-menu {
+  background: var(--dos-card-bg); border-color: var(--dos-border);
+}
+[data-theme="dark"] .dropdown-item { color: var(--dos-text-primary); }
+[data-theme="dark"] .dropdown-item:hover { background: var(--dos-bg-alt); }
+
+/* =========================================================
+   Fix for Bootstrap Accordion in Dark Mode
+   ========================================================= */
+
+[data-theme="dark"] .accordion {
+  --bs-accordion-color: var(--dos-text-secondary);
+  --bs-accordion-bg: var(--dos-card-bg);
+  --bs-accordion-border-color: var(--dos-border);
+  --bs-accordion-btn-color: var(--dos-text-primary);
+  --bs-accordion-btn-bg: var(--dos-card-bg);
+  --bs-accordion-active-color: var(--dos-text-primary);
+  --bs-accordion-active-bg: var(--dos-bg-alt);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(144, 211, 94, 0.25); /* Lime green focus ring */
+}
+
+/* Ensure the text inside the body is properly colored */
+[data-theme="dark"] .accordion-body {
+  color: var(--dos-text-secondary) !important;
+  background-color: var(--dos-card-bg);
+}
+
+/* Fix the dropdown arrow icon (Bootstrap uses a dark SVG by default) */
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1) brightness(200%);
+}
+
+/* Ensure the button text and background adapt properly */
+[data-theme="dark"] .accordion-button:not(.collapsed) {
+  background-color: var(--dos-bg-alt);
+  color: var(--dos-text-primary);
+}

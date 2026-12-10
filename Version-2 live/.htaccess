@@ -1,0 +1,27 @@
+# ----------------------------------------------------------
+# 1. Enable Rewrite Engine
+# ----------------------------------------------------------
+RewriteEngine On
+
+# ----------------------------------------------------------
+# 2. Force HTTPS (SSL)
+# ----------------------------------------------------------
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ----------------------------------------------------------
+# 3. Remove .php extension from URLs
+# ----------------------------------------------------------
+# If the requested file is a real file, do nothing.
+RewriteCond %{REQUEST_FILENAME} !-f
+# If the requested file is a real directory, do nothing.
+RewriteCond %{REQUEST_FILENAME} !-d
+# If the request doesn't already have .php, try adding it
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# ----------------------------------------------------------
+# 4. Redirect .php requests to the clean URL (SEO Best Practice)
+# ----------------------------------------------------------
+# If the user types .php, redirect them to the clean URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /(.+)\.php\ HTTP/
+RewriteRule ^(.+)\.php$ /$1 [R=301,L]
